@@ -1,0 +1,55 @@
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}/* You can add global styles to this file, and also import other style files */
+
+// src/styles/_variables.scss
+
+$primary-color: #6b59cc;
+$secondary-color: #f4f8ff;
+$border-color: #e0e0e0;
+$spinner-color: $primary-color;
+
+body {
+    background-color: #e5e5e5 !important;
+    font-family: 
+    Roboto, "Helvetica Neue", sans-serif;
+}
+
+* {
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2); // or transparent
+    border-radius: 4px;
+  }
+}
+
+* {
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent; // thumb and track
+  scrollbar-width: thin;
+}
+
+.badge {
+    height: 25px;
+}

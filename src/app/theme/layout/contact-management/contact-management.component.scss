@@ -1,0 +1,13 @@
+.container {
+    min-width: 85vw;
+
+    .row {
+        .col-md-5 {
+            background-color: #faf9ff;
+        }
+
+        .col-height {
+            overflow-y: auto;
+        }
+    }
+}

@@ -1,0 +1,31 @@
+<div class="contact-card d-flex align-items-center justify-content-between p-2">
+  <!-- Left: Avatar + Name + Role -->
+  <div class="d-flex align-items-center">
+    <div class="avatar-wrapper me-3 position-relative">
+      <img [src]="contact()?.avatar" alt="Avatar" class="avatar-img" />
+      <span
+        class="status-indicator rounded-circle"
+        [ngClass]="{
+          'bg-warning': contact()?.status === 'busy',
+          'bg-success': contact()?.status === 'active',
+          'bg-danger': contact()?.status === 'inactive'
+        }"
+      ></span>
+    </div>
+    <div>
+      <div class="fw-semibold">
+        {{ contact()?.firstName }} {{ contact()?.lastName }}
+      </div>
+      <div class="text-muted small">{{ contact()?.jobTitle }}</div>
+    </div>
+  </div>
+
+  <!-- Right: Icons -->
+  <div class="icon-buttons d-flex gap-2">
+    <button mat-icon-button class="icon-btn" [ngClass]="{ 'active-buttons': activeContact }"><mat-icon>chat</mat-icon></button>
+    <button mat-icon-button class="icon-btn" [ngClass]="{ 'active-buttons': activeContact }"><mat-icon>call</mat-icon></button>
+    <button mat-icon-button class="icon-btn" [ngClass]="{ 'active-buttons': activeContact }">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+  </div>
+</div>

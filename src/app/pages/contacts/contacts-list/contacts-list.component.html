@@ -1,0 +1,52 @@
+<div class="d-flex flex-column gap-4 mb-4">
+  <div class="contact-list-header d-flex justify-content-between py-4">
+    <div class="d-flex gap-2">
+      <div
+        class="menu-btn d-flex flex-column justify-content-center align-items-center"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+      <h5 class="d-flex align-items-center mb-0">Contacts</h5>
+    </div>
+    <div class="arrow-buttons d-flex gap-2">
+      <button mat-icon-button class="arrow-btn" (click)="previousList()">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <button mat-icon-button class="arrow-btn" (click)="nextList()">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-box d-flex flex-column gap-2">
+    <label for="contact_search" class="search-label ms-2"
+      >Search for a Contact</label
+    >
+    <div class="search-container d-flex align-items-center w-100">
+      <input
+        id="contact_search"
+        type="text"
+        class="form-control search-input"
+        placeholder="Name, email or phone number"
+        aria-label="Search"
+        [(ngModel)]="searchText"
+      />
+      <mat-icon>search</mat-icon>
+    </div>
+  </div>
+
+  <div class="contact-item-container">
+    @for(contact of contactsList | search:searchText; track contact.id) {
+    <a class="contact-item-link" (click)="emitContact(contact)">
+      <app-contact-item
+        [contact]="contact"
+        [selectedContact]="contactSelected"
+      />
+    </a>
+    } @empty {
+    <div class="text-center text-muted p-4">No Contact Found</div>
+    }
+  </div>
+</div>

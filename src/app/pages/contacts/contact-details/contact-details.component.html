@@ -1,0 +1,107 @@
+<div
+  class="contact-detail-container d-flex flex-column justify-content-center gap-4 p-5 w-90"
+  *ngIf="selectedContact() else noContact"
+>
+  <div class="d-flex align-items-center">
+    <div class="avatar-wrapper me-3 position-relative">
+      <img
+        [src]="selectedContact()?.avatar"
+        alt="Avatar"
+        class="avatar-img"
+      />
+      <span class="status-indicator rounded-circle" [ngClass]="{
+          'bg-warning': selectedContact()?.status === 'busy',
+          'bg-success': selectedContact()?.status === 'active',
+          'bg-danger': selectedContact()?.status === 'inactive'
+        }"></span>
+    </div>
+    <div class="d-flex flex-column gap-3">
+      <div>
+        <h4 class="fw-semibold mb-0">{{ selectedContact()?.firstName }} {{ selectedContact()?.lastName }}</h4>
+        <div class="text-muted small">{{ selectedContact()?.jobTitle }}</div>
+      </div>
+      <div class="btn-group gap-2">
+        <button class="btn btn-primary message-btn">
+          <mat-icon>chat</mat-icon>
+          <p class="mb-2">Message</p>
+        </button>
+
+        <button class="btn btn-outline-light icon-btn">
+          <mat-icon>call</mat-icon>
+        </button>
+
+        <button class="btn btn-outline-light icon-btn">
+          <mat-icon>present_to_all</mat-icon>
+        </button>
+
+        <button class="btn btn-outline-light icon-btn">
+          <mat-icon>more_horiz</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex gap-4">
+    <div class="container profile-card mt-4">
+      <div class="row mb-3">
+        <div class="col-sm-2 text-muted text-size-14">Bio</div>
+        <div class="col-sm-10 text-size-14">
+          {{ selectedContact()?.bio }}
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-sm-2 text-muted text-size-14">Email</div>
+        <div class="col-sm-10 text-size-14">
+          <div class="d-flex justify-content-between">
+            <span>
+                @for (emailAddress of selectedContact()?.emailAddresses; track $index) {
+                    <div>
+                        {{ emailAddress }}
+                    </div>
+                }
+            </span>
+            <span class="badge bg-light text-dark border">Primary</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-sm-2 text-muted text-size-14">Dial</div>
+        <div class="col-sm-10 text-size-14">j.stevens&#64;ymsg.com</div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-sm-2 text-muted text-size-14">Meeting</div>
+        <div class="col-sm-10 text-size-14">
+          <a href="http://go.betacall.com/meet/j.stevens" target="_blank"
+            >http://go.betacall.com/meet/j.stevens</a
+          >
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-sm-2 text-muted text-size-14">Phone</div>
+        <div class="col-sm-10 text-size-14">
+          <div class="d-flex justify-content-between">
+            <span>
+                @for (phoneNumber of selectedContact()?.phoneNumbers; track $index) {
+                    <div>
+                        {{ phoneNumber }}
+                    </div>
+                }
+            </span>
+            <span class="badge bg-light text-dark border">Primary</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #noContact>
+  <div
+    class="contact-detail-container d-flex justify-content-center align-items-center text-muted"
+  >
+    <h5>No contact selected</h5>
+  </div>
+</ng-template>
